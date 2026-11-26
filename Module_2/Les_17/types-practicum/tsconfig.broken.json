@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "broken",
+    "outDir": "dist-broken"
+  },
+  "include": ["broken/**/*.ts"]
+}
