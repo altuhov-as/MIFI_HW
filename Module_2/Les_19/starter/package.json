@@ -1,0 +1,14 @@
+{
+  "name": "git-gitverse-practicum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/receipt.js"
+  },
+  "devDependencies": {
+    "typescript": "5.8.2"
+  }
+}
