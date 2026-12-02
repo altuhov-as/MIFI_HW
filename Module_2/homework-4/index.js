@@ -17,23 +17,55 @@ function calculateOrder(order) {
     };
 }
 function printOrder(order) {
+    const error = validateOrder(order);
+    if (error !== null) {
+        console.log(error);
+        return;
+    }
     const { subtotal, deliveryCost, urgentSurcharge, total } = calculateOrder(order);
     console.log(`${order.title} | подытог: ${subtotal} | доставка: ${deliveryCost} | срочность: ${urgentSurcharge} | итого: ${total}`);
 }
+function validateOrder(order) {
+    if (typeof order.title !== "string" || order.title.trim() === "") {
+        return "Название товара должно быть непустой строкой";
+    }
+    if (!Number.isFinite(order.price) || order.price <= 0) {
+        return "Цена должна быть неотрицательным конечным числом";
+    }
+    if (!Number.isInteger(order.quantity) || order.quantity <= 0) {
+        return "Количество должно быть положительным целым числом";
+    }
+    return null;
+}
 // Проверочные заказы
-const order1 = {
-    title: "Набор стикеров",
-    price: 250,
-    quantity: 4,
-    deliveryMethod: "pickup",
-    urgent: false,
-};
-const order2 = {
-    title: "Футболка",
-    price: 1200,
-    quantity: 2,
-    deliveryMethod: "courier",
-    urgent: true,
-};
-printOrder(order1);
-printOrder(order2);
+const orders = [
+    {
+        title: "Набор стикеров",
+        price: 250,
+        quantity: 4,
+        deliveryMethod: "pickup",
+        urgent: false,
+    },
+    {
+        title: "Футболка",
+        price: 1200,
+        quantity: 2,
+        deliveryMethod: "courier",
+        urgent: true,
+    },
+    {
+        title: "Значок",
+        price: 150,
+        quantity: 0,
+        deliveryMethod: "pickup",
+        urgent: false,
+    },
+    {
+        title: "Плакат",
+        price: -100,
+        quantity: 1,
+        deliveryMethod: "courier",
+        urgent: false,
+    },
+];
+orders.forEach(order => printOrder(order));
