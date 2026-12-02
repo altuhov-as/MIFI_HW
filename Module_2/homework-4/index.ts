@@ -36,6 +36,22 @@ function printOrder(order: Order): void {
     );
 }
 
+function validateOrder(order: Order): string | null {
+    if (!order.title || typeof order.title !== "string") {
+        return "Название товара должно быть непустой строкой";
+    }
+
+    if (order.price <= 0 || !Number.isFinite(order.price)) {
+        return "Цена должна быть неотрицательным конечным числом";
+    }
+
+    if (order.quantity < 0) {
+        return "Количество должно быть неотрицательным числом";
+    }
+
+    return null;
+}
+
 // Проверочные заказы
 const order1: Order = {
     title: "Набор стикеров",
@@ -51,6 +67,22 @@ const order2: Order = {
     quantity: 2,
     deliveryMethod: "courier",
     urgent: true,
+};
+
+const order3: Order = {
+    title: "Значок",
+    price: 150,
+    quantity: 0,
+    deliveryMethod: "pickup",
+    urgent: false,
+};
+
+const order4: Order = {
+    title: "Плакат",
+    price: -100,
+    quantity: 1,
+    deliveryMethod: "courier",
+    urgent: false,
 };
 
 printOrder(order1);
