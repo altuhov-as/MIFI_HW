@@ -1,55 +1,60 @@
 type DeliveryMethod = "pickup" | "courier"
 
 interface Order {
-    title: string                          // название товара
-    price: number                          // цена одной единицы
-    quantity: number                       // количество
-    deliveryMethod: DeliveryMethod         // способ получения
+    title: string
+    price: number
+    quantity: number
+    deliveryMethod: DeliveryMethod
     urgent: boolean
 }
 
 const DELIVERY_COSTS: Record<DeliveryMethod, number> = {
     pickup: 0,
     courier: 300,
-};
+}
 
-const URGENT_SURCHARGE = 500;
+const URGENT_SURCHARGE = 500
 
 function calculateOrder(order: Order) {
-    const subtotal = order.price * order.quantity;
-    const deliveryCost = DELIVERY_COSTS[order.deliveryMethod];
-    const urgentSurcharge = order.urgent ? URGENT_SURCHARGE : 0;
-    const total = subtotal + deliveryCost + urgentSurcharge;
+    const subtotal = order.price * order.quantity
+    const deliveryCost = DELIVERY_COSTS[order.deliveryMethod]
+    const urgentSurcharge = order.urgent ? URGENT_SURCHARGE : 0
+    const total = subtotal + deliveryCost + urgentSurcharge
 
     return {
         subtotal,
         deliveryCost,
         urgentSurcharge,
         total,
-    };
+    }
 }
 
 function printOrder(order: Order): void {
-    const { subtotal, deliveryCost, urgentSurcharge, total } = calculateOrder(order);
+    const error = validateOrder(order)
+    if (error !== null) {
+        console.log(error)
+        return
+    }
+    const { subtotal, deliveryCost, urgentSurcharge, total } = calculateOrder(order)
     console.log(
         `${order.title} | подытог: ${subtotal} | доставка: ${deliveryCost} | срочность: ${urgentSurcharge} | итого: ${total}`
-    );
+    )
 }
 
 function validateOrder(order: Order): string | null {
-    if (!order.title || typeof order.title !== "string") {
-        return "Название товара должно быть непустой строкой";
+    if (typeof order.title !== "string" || order.title.trim() === "") {
+        return "Название товара должно быть непустой строкой"
     }
 
-    if (order.price <= 0 || !Number.isFinite(order.price)) {
-        return "Цена должна быть неотрицательным конечным числом";
+    if (!Number.isFinite(order.price) || order.price <= 0) {
+        return "Цена должна быть неотрицательным конечным числом"
     }
 
-    if (order.quantity < 0) {
-        return "Количество должно быть неотрицательным числом";
+    if (!Number.isInteger(order.quantity) || order.quantity <= 0) {
+        return "Количество должно быть положительным целым числом"
     }
 
-    return null;
+    return null
 }
 
 // Проверочные заказы
@@ -59,7 +64,7 @@ const order1: Order = {
     quantity: 4,
     deliveryMethod: "pickup",
     urgent: false,
-};
+}
 
 const order2: Order = {
     title: "Футболка",
@@ -67,7 +72,7 @@ const order2: Order = {
     quantity: 2,
     deliveryMethod: "courier",
     urgent: true,
-};
+}
 
 const order3: Order = {
     title: "Значок",
@@ -75,7 +80,7 @@ const order3: Order = {
     quantity: 0,
     deliveryMethod: "pickup",
     urgent: false,
-};
+}
 
 const order4: Order = {
     title: "Плакат",
@@ -83,7 +88,9 @@ const order4: Order = {
     quantity: 1,
     deliveryMethod: "courier",
     urgent: false,
-};
+}
 
-printOrder(order1);
-printOrder(order2);
+printOrder(order1)
+printOrder(order2)
+printOrder(order3)
+printOrder(order4)
