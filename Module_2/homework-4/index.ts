@@ -58,39 +58,35 @@ function validateOrder(order: Order): string | null {
 }
 
 // Проверочные заказы
-const order1: Order = {
-    title: "Набор стикеров",
-    price: 250,
-    quantity: 4,
-    deliveryMethod: "pickup",
-    urgent: false,
-}
+const orders: Order[] = [
+    {
+        title: "Набор стикеров",
+        price: 250,
+        quantity: 4,
+        deliveryMethod: "pickup",
+        urgent: false,
+    },
+    {
+        title: "Футболка",
+        price: 1200,
+        quantity: 2,
+        deliveryMethod: "courier",
+        urgent: true,
+    },
+    {
+        title: "Значок",
+        price: 150,
+        quantity: 0,
+        deliveryMethod: "pickup",
+        urgent: false,
+    },
+    {
+        title: "Плакат",
+        price: -100,
+        quantity: 1,
+        deliveryMethod: "courier",
+        urgent: false,
+    },
+]
 
-const order2: Order = {
-    title: "Футболка",
-    price: 1200,
-    quantity: 2,
-    deliveryMethod: "courier",
-    urgent: true,
-}
-
-const order3: Order = {
-    title: "Значок",
-    price: 150,
-    quantity: 0,
-    deliveryMethod: "pickup",
-    urgent: false,
-}
-
-const order4: Order = {
-    title: "Плакат",
-    price: -100,
-    quantity: 1,
-    deliveryMethod: "courier",
-    urgent: false,
-}
-
-printOrder(order1)
-printOrder(order2)
-printOrder(order3)
-printOrder(order4)
+orders.forEach(order => printOrder(order))
