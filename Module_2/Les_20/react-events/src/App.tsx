@@ -1,122 +1,111 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, type SubmitEvent } from "react";
+import AfishaHeader from "./AfishaHeder";
+import "./App.css";
+import EventCard from "./EventCard";
+import EventSection from "./EventSection";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+interface EventInfo {
+  id: string;
+  title: string;
+  city: string;
+  date: string;
 }
 
-export default App
+const initialEvents: EventInfo[] = [
+  { id: "event-1", title: "Ночь музеев", city: "Москва", date: "16 мая" },
+  { id: "event-2", title: "Фестиваль науки", city: "Казань", date: "18 мая" },
+];
+
+function makeEventId() {
+  return crypto.randomUUID();
+}
+
+function App() {
+  const [events, setEvents] = useState(initialEvents);
+  const [city, setCity] = useState("");
+  const [eventCity, setEventCity] = useState("");
+  const [eventName, setEventName] = useState("");
+  const [eventDate, setEventDate] = useState("");
+
+  const visibleEvents = events.filter((event) =>
+    event.city.toLowerCase().includes(city.trim().toLowerCase()),
+  );
+
+  function submitCity(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+  }
+
+  function addEvent(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const cleanName = eventName.trim();
+    const cleanCity = eventCity.trim();
+    const cleanDate = eventDate.trim();
+
+    if (!(cleanName && cleanCity && cleanDate)) {
+      return;
+    }
+
+    const newEvent: EventInfo = {
+      id: makeEventId(),
+      title: cleanName,
+      city: cleanCity,
+      date: cleanDate,
+    };
+
+    setEvents((current) => [...current, newEvent]);
+    setEventCity("");
+    setEventName("");
+    setEventDate("");
+  }
+
+  return (
+    <main className="hero">
+      <AfishaHeader />
+      <form onSubmit={submitCity}>
+        <label>
+          Город
+          <input
+            value={city}
+            onChange={(event) => setCity(event.target.value)}
+          />
+        </label>
+        <button type="submit">Проверить</button>
+      </form>
+      <p>Найдено: {visibleEvents.length}</p>
+      <EventSection title="Ближайшие события">
+        {visibleEvents.map((event) => (
+          <EventCard
+            key={event.id}
+            title={event.title}
+            city={event.city}
+            date={event.date}
+          />
+        ))}
+      </EventSection>
+      <h2>Новое событие</h2>
+      <form onSubmit={addEvent}>
+        <label>Название
+          <input
+            value={eventName}
+            onChange={(event) => setEventName(event.target.value)}
+          />
+        </label>
+        <label>Город
+          <input
+            value={eventCity}
+            onChange={(event) => setEventCity(event.target.value)}
+          />
+        </label>
+        <label>Дата
+          <input
+            value={eventDate}
+            onChange={(event) => setEventDate(event.target.value)}
+          />
+        </label>
+        <button type="submit">Добавить событие</button>
+      </form>
+    </main>
+  );
+}
+
+export default App;

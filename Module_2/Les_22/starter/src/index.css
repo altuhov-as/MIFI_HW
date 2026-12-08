@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    margin: 0 0 0.75rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  h1 { font-size: 1.5rem; font-weight: 700; }
+  h2 { font-size: 1.25rem; font-weight: 600; }
+  h3 { font-size: 1.125rem; font-weight: 600; }
+
+  p {
+    margin: 0.5rem 0;
+    color: #334155;
+    overflow-wrap: anywhere;
+  }
+
+  article {
+    margin: 0.75rem 0;
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.375rem;
+    background: #fff;
+  }
+
+  form {
+    display: grid;
+    gap: 0.75rem;
+    align-items: end;
+    margin: 1rem 0;
+  }
+
+  label {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+    color: #334155;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid #64748b;
+    border-radius: 0.375rem;
+    background: #fff;
+    color: #0f172a;
+  }
+
+  button {
+    justify-self: start;
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid #0369a1;
+    border-radius: 0.375rem;
+    background: #0369a1;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:enabled:hover {
+    background: #075985;
+    border-color: #075985;
+    text-decoration: underline;
+  }
+
+  button:enabled:active {
+    background: #0c4a6e;
+    box-shadow: inset 0 2px 3px #0004;
+  }
+
+  button:disabled, input:disabled {
+    border-style: dashed;
+    border-color: #64748b;
+    background: #e2e8f0;
+    color: #475569;
+    cursor: not-allowed;
+  }
+
+  a[href] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+
+  a[href]:hover { text-decoration-thickness: 2px; }
+  a[href]:active { text-underline-offset: 0.05em; }
+
+  :is(a[href], button, input):focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 40rem) {
+    form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
