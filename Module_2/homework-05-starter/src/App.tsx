@@ -1,8 +1,12 @@
-import { useState, useEffect, type ChangeEvent, type FormEvent } from "react"
+import { useState, useEffect, type FormEvent } from "react"
+import { Routes, Route } from "react-router-dom"
 import type { Product } from "./types"
-import SearchForm from "./components/SearchForm"
-import ProductList from "./components/ProductList"
+import Navigation from "./components/Navigation"
 import RequestState from "./components/RequestState"
+import CatalogPage from "./pages/CatalogPage"
+import FavoritesPage from "./pages/FavoritesPage"
+import ProductPage from "./pages/ProductPage"
+import NotFoundPage from "./pages/NotFoundPage"
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([])
@@ -10,12 +14,14 @@ export default function App() {
   const [query, setQuery] = useState("")
   const [searchError, setSearchError] = useState("")
   const [submitted, setSubmitted] = useState(false)
+  const [favorites, setFavorites] = useState<number[]>([])
 
   useEffect(() => {
     async function loadProducts() {
       setStatus("loading")
 
       try {
+        // const response = await fetch("/data/products-fallback.json") // для отладки
         const response = await fetch("https://dummyjson.com/products?limit=30")
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const data = await response.json()
@@ -62,57 +68,55 @@ export default function App() {
     }
   }
 
-  function handleReset() {
-    setQuery("")
-    setSearchError("")
-    setSubmitted(false)
-  }
-
-  let filtered: Product[] = products
-
-  if (submitted && searchError === "") {
-    const trimmed = query.trim().toLowerCase()
-    filtered = products.filter((product) =>
-      product.title.toLowerCase().includes(trimmed)
+  function handleToggleFavorite(id: number) {
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id]
     )
-  }
-
-  let message: string | null = null
-
-  if (status === "loading") {
-    message = "Загрузка товаров…"
-  } else if (status === "error") {
-    message = "Не удалось загрузить товары"
-  } else if (submitted && filtered.length === 0) {
-    message = "Ничего не найдено"
-  } else if (!submitted) {
-    message = "Введите название товара"
   }
 
   return (
     <main className="mx-auto max-w-4xl p-6">
       <h1 className="text-2xl font-bold">Каталог товаров</h1>
-      <SearchForm
-        value={query}
-        error={searchError}
-        onChange={handleQueryChange}
-        onSubmit={handleSearch}
-      />
-      {status === "loading" || status === "error" ? (
-        <RequestState status={status} />
-      ) : (
-        <>
-          {message && !submitted && (
-            <p className="mt-4 text-slate-600">{message}</p>
-          )}
-          {submitted && filtered.length === 0 && searchError === "" && (
-            <p className="mt-4 text-slate-600">Ничего не найдено</p>
-          )}
-          {submitted && filtered.length > 0 && (
-            <ProductList products={filtered} />
-          )}
-        </>
-      )}
+      <Navigation favoriteCount={favorites.length} />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <CatalogPage
+              products={products}
+              status={status}
+              query={query}
+              searchError={searchError}
+              submitted={submitted}
+              onQueryChange={handleQueryChange}
+              onSearch={handleSearch}
+              onToggleFavorite={handleToggleFavorite}
+              favorites={favorites}
+            />
+          }
+        />
+        <Route
+          path="/favorites"
+          element={
+            <FavoritesPage
+              products={products}
+              favorites={favorites}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          }
+        />
+        <Route
+          path="/products/:id"
+          element={
+            <ProductPage
+              products={products}
+              favorites={favorites}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </main>
   )
 }
