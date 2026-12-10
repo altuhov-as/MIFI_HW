@@ -1,5 +1,5 @@
 import type { Product } from "../types"
-import ProductCard from "../components/ProductCard"
+import ProductList from "../components/ProductList"
 
 interface FavoritesPageProps {
   products: Product[]
@@ -15,15 +15,10 @@ export default function FavoritesPage({ products, favorites, onToggleFavorite }:
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {favoriteProducts.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          isFavorite={true}
-          onToggleFavorite={onToggleFavorite}
-        />
-      ))}
-    </div>
+    <ProductList
+      products={favoriteProducts}
+      favorites={favorites}
+      onToggleFavorite={onToggleFavorite}
+    />
   )
 }

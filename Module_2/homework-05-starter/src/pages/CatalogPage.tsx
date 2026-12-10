@@ -1,6 +1,6 @@
 import type { Product } from "../types"
 import SearchForm from "../components/SearchForm"
-import ProductCard from "../components/ProductCard"
+import ProductList from "../components/ProductList"
 import RequestState from "../components/RequestState"
 
 interface CatalogPageProps {
@@ -55,16 +55,11 @@ export default function CatalogPage({
         <p className="mt-4 text-slate-600">Ничего не найдено</p>
       )}
       {submitted && filtered.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {filtered.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              isFavorite={favorites.includes(product.id)}
-              onToggleFavorite={onToggleFavorite}
-            />
-          ))}
-        </div>
+        <ProductList
+          products={filtered}
+          favorites={favorites}
+          onToggleFavorite={onToggleFavorite}
+        />
       )}
       {!submitted && (
         <p className="mt-4 text-slate-600">Введите название товара</p>
